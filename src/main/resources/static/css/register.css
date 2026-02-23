@@ -1,0 +1,87 @@
+/* ===== Global Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ===== Page Background ===== */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== Register Card ===== */
+.register-container {
+    background: #ffffff;
+    width: 400px;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* ===== Heading ===== */
+.register-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #1e3c72;
+}
+
+/* ===== Labels ===== */
+.register-container label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+/* ===== Inputs & Select ===== */
+.register-container input,
+.register-container select {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 18px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+.register-container input:focus,
+.register-container select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* ===== Button ===== */
+.register-container button {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.register-container button:hover {
+    background: #1d4ed8;
+}
+
+/* ===== Login Link ===== */
+.login-link {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.login-link:hover {
+    text-decoration: underline;
+}

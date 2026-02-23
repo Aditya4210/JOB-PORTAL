@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Applicants</title>
+    <link rel="stylesheet" href="/css/applicants.css">
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <div class="page-card">
+
+        <h2>Applicants</h2>
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Resume</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="app : ${applications}">
+
+                <td th:text="${app.user != null ? app.user.email : 'N/A'}"></td>
+                <td th:text="${app.user != null ? app.user.name : 'N/A'}"></td>
+
+                <td>
+                    <a th:href="@{/applications/resume/{id}(id=${app.id})}"
+                       class="download-btn">
+                        Download
+                    </a>
+                </td>
+
+                <td>
+                    <span class="status"
+                          th:text="${app.status}"></span>
+                </td>
+
+                <td>
+                    <a th:href="@{/applications/accept/{id}(id=${app.id})}"
+                       class="accept-btn">
+                        Accept
+                    </a>
+
+                    <a th:href="@{/applications/reject/{id}(id=${app.id})}"
+                       class="reject-btn">
+                        Reject
+                    </a>
+                </td>
+
+            </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

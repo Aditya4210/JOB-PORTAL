@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Employer Dashboard</title>
+    <link rel="stylesheet" href="/css/employer-dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+
+    <div class="dashboard-card">
+
+        <h2>My Posted Jobs</h2>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>Company</th>
+                <th>Applicants</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="job : ${jobs}">
+                <td th:text="${job.title}"></td>
+                <td th:text="${job.companyName}"></td>
+                <td>
+                    <a th:href="@{/view-applicants/{id}(id=${job.id})}" class="view-btn">
+                        View Applicants
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <a href="/post-job-page" class="post-btn">
+            Post New Job
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

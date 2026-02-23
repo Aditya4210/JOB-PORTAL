@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Applications</title>
+    <link rel="stylesheet" href="/css/my-applications.css">
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <div class="page-card">
+
+        <!-- Upload Resume -->
+        <h2>Upload Resume</h2>
+
+        <form method="post"
+              action="/resume/upload-resume"
+              enctype="multipart/form-data"
+              class="upload-form">
+
+            <input type="file" name="file" required/>
+
+            <button type="submit" class="upload-btn">
+                Upload Resume
+            </button>
+        </form>
+
+        <hr>
+
+        <!-- Applied Jobs -->
+        <h2>My Applied Jobs</h2>
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="app : ${applications}">
+                <td th:text="${app.job.title}"></td>
+                <td th:text="${app.job.companyName}"></td>
+                <td>
+
+    <span th:if="${app.status == 'ACCEPTED'}"
+          class="status accepted">
+        Accepted ✅
+    </span>
+
+                    <span th:if="${app.status == 'REJECTED'}"
+                          class="status rejected">
+        Rejected ❌
+    </span>
+
+                    <span th:if="${app.status == 'PENDING'}"
+                          class="status pending">
+        Pending ⏳
+    </span>
+
+                </td>
+            </tr>
+            </tbody>
+
+        </table>
+
+        <a href="/jobs-page" class="back-btn">
+            Back to Jobs
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

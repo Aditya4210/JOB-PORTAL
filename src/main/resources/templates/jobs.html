@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Jobs</title>
+    <link rel="stylesheet" href="/css/jobs.css">
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <div class="page-card">
+
+        <h2>Available Jobs</h2>
+
+        <p th:if="${param.alreadyApplied}" class="alert">
+            You have already applied to this job.
+        </p>
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>Company</th>
+                <th>Location</th>
+                <th>Salary</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="job : ${jobs}">
+                <td th:text="${job.title}"></td>
+                <td th:text="${job.companyName}"></td>
+                <td th:text="${job.location}"></td>
+                <td th:text="${job.salary}"></td>
+
+                <td>
+                    <form th:action="@{/apply-job/{id}(id=${job.id})}" method="post">
+                        <button type="submit" class="apply-btn">
+                            Apply
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
