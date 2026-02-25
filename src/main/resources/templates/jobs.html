@@ -24,25 +24,63 @@
                 <th>Company</th>
                 <th>Location</th>
                 <th>Salary</th>
+                <th>Status</th>
                 <th>Action</th>
             </tr>
             </thead>
 
             <tbody>
+
             <tr th:each="job : ${jobs}">
+
                 <td th:text="${job.title}"></td>
                 <td th:text="${job.companyName}"></td>
                 <td th:text="${job.location}"></td>
                 <td th:text="${job.salary}"></td>
 
+                <!-- ========================= -->
+                <!-- STATUS COLUMN -->
+                <!-- ========================= -->
                 <td>
-                    <form th:action="@{/apply-job/{id}(id=${job.id})}" method="post">
+
+                    <!-- If user applied -->
+                    <span th:if="${jobStatusMap[job.id] != null}"
+                          th:text="${jobStatusMap[job.id]}">
+                    </span>
+
+                    <!-- If not applied -->
+                    <span th:if="${jobStatusMap[job.id] == null}">
+                        Not Applied
+                    </span>
+
+                </td>
+
+                <!-- ========================= -->
+                <!-- ACTION COLUMN -->
+                <!-- ========================= -->
+                <td>
+
+                    <!-- Show apply only if not applied -->
+                    <form th:if="${jobStatusMap[job.id] == null}"
+                          th:action="@{/apply-job/{id}(id=${job.id})}"
+                          method="post">
+
                         <button type="submit" class="apply-btn">
                             Apply
                         </button>
                     </form>
+
+                    <!-- If already applied -->
+                    <button th:if="${jobStatusMap[job.id] != null}"
+                            disabled
+                            class="applied-btn">
+                        Applied
+                    </button>
+
                 </td>
+
             </tr>
+
             </tbody>
 
         </table>

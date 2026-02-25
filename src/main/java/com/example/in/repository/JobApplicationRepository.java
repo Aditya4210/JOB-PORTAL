@@ -21,6 +21,8 @@ public interface JobApplicationRepository
 
     List<JobApplication> findByJobId(Long jobId);
 
+    List<JobApplication> findByUserEmail(String email);
+
 
 
 }

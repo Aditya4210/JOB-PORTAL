@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
+import java.util.Map;
 
 @Controller
 public class PageController {
@@ -36,10 +37,19 @@ public class PageController {
     }
 
     @GetMapping("/jobs-page")
-    public String jobsPage(Model model) {
+    public String jobsPage(Model model,
+                           Authentication authentication) {
+
+        String email = authentication.getName();
 
         List<Job> jobs = jobService.getAllJobs();
+
+        // Map<JobId, Status>
+        Map<Long, String> jobStatusMap =
+                jobApplicationService.getJobStatusForUser(email);
+
         model.addAttribute("jobs", jobs);
+        model.addAttribute("jobStatusMap", jobStatusMap);
 
         return "jobs";
     }
@@ -97,7 +107,7 @@ public class PageController {
 
         model.addAttribute(
                 "applications",
-                jobApplicationService.getApplicantsByJob(jobId)
+                jobApplicationService.getApplicants(jobId)
         );
 
         return "view-applicants";

@@ -12,6 +12,7 @@
 
         <h2>Post New Job</h2>
 
+        <!-- ✅ BINDING JOB OBJECT -->
         <form th:action="@{/post-job}" method="post" th:object="${job}">
 
             <label>Title</label>
@@ -22,6 +23,14 @@
 
             <label>Location</label>
             <input type="text" th:field="*{location}" required>
+
+            <!-- ✅ NEW FIELD -->
+            <label>Company Name</label>
+            <input type="text" th:field="*{companyName}" required>
+
+            <!-- ✅ NEW FIELD -->
+            <label>Salary</label>
+            <input type="text" th:field="*{salary}" placeholder="e.g. 5 LPA or 50000" required>
 
             <button type="submit" class="submit-btn">
                 Post Job
